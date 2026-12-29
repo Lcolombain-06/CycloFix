@@ -1,0 +1,17 @@
+# Dépendances
+node_modules/
+
+# Secrets & environnement local
+.env
+.env.*
+!.env.example
+
+# Logs & fichiers temporaires
+logs/
+*.log
+npm-debug.log*
+
+# Éditeurs / OS
+.DS_Store
+.vscode/
+.idea/
