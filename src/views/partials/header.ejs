@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof titre !== 'undefined' ? titre : "Cyclo'Fix" %></title>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Cyclo'Fix</a>
+      <% if (utilisateur) { %>
+        <a href="/compte">Mon compte</a>
+        <form method="POST" action="/session?_method=DELETE" style="display: inline;">
+          <button type="submit">Se déconnecter</button>
+        </form>
+      <% } else { %>
+        <a href="/connexion">Se connecter</a>
+        <a href="/inscription">Créer un compte</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <% if (flash) { %>
+    <div role="status">
+      <p><%= flash.message %></p>
+    </div>
+  <% } %>
