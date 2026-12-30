@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<section class="carte">
+  <h1>Connexion</h1>
+
+  <% if (erreur) { %>
+    <div class="alerte erreur" role="alert"><%= erreur %></div>
+  <% } %>
+
+  <form method="POST" action="/connexion">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required value="<%= valeurs.email %>">
+
+    <label for="motDePasse">Mot de passe</label>
+    <input id="motDePasse" name="motDePasse" type="password" required>
+
+    <button type="submit">Se connecter</button>
+  </form>
+
+  <p><a href="/mot-de-passe-oublie">Mot de passe oublié ?</a></p>
+  <p>Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+</section>
+
+<%- include('partials/footer') %>
