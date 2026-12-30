@@ -1,6 +1,7 @@
 const utilisateursService = require('../services/utilisateurs.service');
 
 async function chargerUtilisateur(req, res, next) {
+  res.locals.utilisateurCourant = null;
   res.locals.utilisateur = null;
   req.utilisateur = null;
 
@@ -12,6 +13,7 @@ async function chargerUtilisateur(req, res, next) {
   try {
     const utilisateur = await utilisateursService.parId(utilisateurId);
     req.utilisateur = utilisateur;
+    res.locals.utilisateurCourant = utilisateur;
     res.locals.utilisateur = utilisateur;
     next();
   } catch (err) {

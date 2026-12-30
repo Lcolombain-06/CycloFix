@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<section class="carte">
+  <h1>Changer mon mot de passe</h1>
+
+  <% if (erreur) { %>
+    <div class="alerte erreur" role="alert"><%= erreur %></div>
+  <% } %>
+
+  <form method="POST" action="/mot-de-passe?_method=PUT">
+    <label for="ancienMotDePasse">Mot de passe actuel</label>
+    <input id="ancienMotDePasse" name="ancienMotDePasse" type="password" required>
+
+    <label for="nouveauMotDePasse">Nouveau mot de passe (10 caractères min., dont 1 chiffre)</label>
+    <input id="nouveauMotDePasse" name="nouveauMotDePasse" type="password" required minlength="10">
+
+    <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+    <input id="confirmationMotDePasse" name="confirmationMotDePasse" type="password" required minlength="10">
+
+    <button type="submit">Enregistrer</button>
+  </form>
+
+  <p><a href="/compte">Retour à mon compte</a></p>
+</section>
+
+<%- include('partials/footer') %>

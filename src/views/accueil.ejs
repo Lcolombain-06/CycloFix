@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="carte">
+  <h1>Espace client Cyclo'Fix</h1>
+  <p>Gérez votre compte et l'accès à vos réparations.</p>
+
+  <% if (utilisateurCourant) { %>
+    <p>Connecté en tant que <strong><%= utilisateurCourant.prenom %> <%= utilisateurCourant.nom %></strong>.</p>
+    <a href="/compte">Accéder à mon compte</a>
+  <% } else { %>
+    <div class="actions">
+      <a href="/connexion">Se connecter</a>
+      <a href="/inscription">Créer un compte</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
