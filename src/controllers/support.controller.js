@@ -41,8 +41,7 @@ async function reinitialiser(req, res, next) {
       return refuser('Code refusé. Vérifiez votre saisie ou demandez un nouveau code.');
     }
 
-    await comptes.changerMotDePasse(utilisateurId, motDePasse);
-    await comptes.fermerToutesSessions(utilisateurId);
+    await comptes.mettreAJourMotDePasseParReset(utilisateurId, motDePasse);
 
     // Nouvelle session vide (non connectée), juste pour afficher le message
     req.session.regenerate((err) => {

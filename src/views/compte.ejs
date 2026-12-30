@@ -14,6 +14,9 @@
     <dd><%= utilisateur.email %></dd>
   </dl>
 
+    <dt>Compte créé le</dt>
+  <dd><%= new Date(utilisateur.cree_le).toLocaleDateString('fr-FR') %></dd>
+
   <div class="actions">
     <a href="/mot-de-passe">Changer mon mot de passe</a>
 

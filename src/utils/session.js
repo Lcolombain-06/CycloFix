@@ -3,6 +3,7 @@ function ouvrirSession(req, utilisateurId) {
     req.session.regenerate((err) => {
       if (err) return reject(err);
       req.session.utilisateurId = utilisateurId;
+      req.session.connecteLe = Date.now();
       req.session.save((saveErr) => {
         if (saveErr) return reject(saveErr);
         resolve();

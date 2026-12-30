@@ -5,14 +5,6 @@ const COUT = 12;
 const HASH_FACTICE = bcrypt.hashSync('cyclo-fix-hash-factice-0', COUT);
 
 
-async function changerMotDePasse(id, motDePasse) {
-  const hash = await bcrypt.hash(motDePasse, 12);
-  await pool.query('UPDATE utilisateurs SET mot_de_passe_hash = $1 WHERE id = $2', [hash, id]);
-}
-
-
-
-
 function creerErreur(statut, code, message) {
   const err = new Error(message);
   err.statut = statut;
