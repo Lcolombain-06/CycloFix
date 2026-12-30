@@ -42,6 +42,11 @@ async function creer({ email, prenom, nom, motDePasse }) {
   if (!emailNorm || !prenomClean || !nomClean) {
     throw creerErreur(400, 'CHAMPS_MANQUANTS', 'Prénom, nom et email sont obligatoires.');
   }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNorm)) {
+  throw creerErreur(400, 'EMAIL_INVALIDE', 'Cette adresse email n’est pas valide.');
+  }
+  
   if (!validerMotDePasse(motDePasse)) {
     throw creerErreur(
       400,

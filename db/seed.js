@@ -39,4 +39,4 @@ seed().catch((err) => {
   process.exit(1);
 });
 
-// Pense à documenter les deux comptes de db/seed.js dans README.md (exigence Q23 du questionnaire)
+
