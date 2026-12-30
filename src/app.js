@@ -29,9 +29,9 @@ function createApp({ routes = {}, swaggerMiddleware = null } = {}) {
     app.use('/api-docs', ...swaggerMiddleware);
   }
 
-  if (routes.pages) app.use('/', routes.pages);
-  if (routes.comptes) app.use('/', routes.comptes);
-  if (routes.support) app.use('/', routes.support);
+  if (typeof routes.pages === 'function') app.use('/', routes.pages);
+  if (typeof routes.comptes === 'function') app.use('/', routes.comptes);
+  if (typeof routes.support === 'function') app.use('/', routes.support);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
