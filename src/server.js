@@ -3,8 +3,11 @@ require('dotenv').config();
 const createApp = require('./app');
 const pagesRoutes = require('./routes/pages.routes');
 const comptesRoutes = require('./routes/comptes.routes');
-const supportRoutes = null;
-const swaggerMiddleware = null;
+
+// connexion 
+const supportRoutes = require('./routes/support.routes');
+const { mountSwagger } = require('./config/swagger');
+const swaggerMiddleware = mountSwagger();
 
 const app = createApp({
   routes: { pages: pagesRoutes, comptes: comptesRoutes, support: supportRoutes },
