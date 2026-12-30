@@ -1,0 +1,15 @@
+<%- include('partials/header', { titre: titre }) %>
+
+<main>
+  <h1>Nouveau mot de passe</h1>
+  <% if (erreur) { %><p role="alert"><%= erreur %></p><% } %>
+  <form method="POST" action="/reinitialiser-mot-de-passe">
+    <p><label>Email <input type="email" name="email" value="<%= email %>" required></label></p>
+    <p><label>Code à 6 chiffres <input type="text" name="code" value="<%= code %>" inputmode="numeric" maxlength="6" required></label></p>
+    <p><label>Nouveau mot de passe <input type="password" name="motDePasse" required></label></p>
+    <p><label>Confirmation <input type="password" name="confirmation" required></label></p>
+    <button type="submit">Changer le mot de passe</button>
+  </form>
+</main>
+
+<%- include('partials/footer') %>
