@@ -23,7 +23,8 @@ CREATE INDEX IF NOT EXISTS idx_sessions_utilisateur_id ON sessions (utilisateur_
 CREATE TABLE IF NOT EXISTS codes_reinitialisation (
   id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   utilisateur_id INT NOT NULL REFERENCES utilisateurs (id) ON DELETE CASCADE,
-  code_hash TEXT NOT NULL,
+    code TEXT NOT NULL,
+  tentatives INT NOT NULL DEFAULT 0,
   expire_le TIMESTAMPTZ NOT NULL,
   utilise_le TIMESTAMPTZ,
   cree_le TIMESTAMPTZ NOT NULL DEFAULT now()
