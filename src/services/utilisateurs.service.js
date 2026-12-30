@@ -1,20 +1,17 @@
 const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
 
+const COUT = 12;
+const HASH_FACTICE = bcrypt.hashSync('cyclo-fix-hash-factice-0', COUT);
+
+
 async function changerMotDePasse(id, motDePasse) {
   const hash = await bcrypt.hash(motDePasse, 12);
   await pool.query('UPDATE utilisateurs SET mot_de_passe_hash = $1 WHERE id = $2', [hash, id]);
 }
 
-async function fermerToutesSessions(id) {
-  await pool.query('DELETE FROM sessions WHERE utilisateur_id = $1', [id]);
-}
 
-module.exports = { changerMotDePasse, fermerToutesSessions };const bcrypt = require('bcryptjs');
-const pool = require('../config/db');
 
-const COUT = 12;
-const HASH_FACTICE = bcrypt.hashSync('cyclo-fix-hash-factice-0', COUT);
 
 function creerErreur(statut, code, message) {
   const err = new Error(message);
@@ -145,6 +142,10 @@ async function fermerAutresSessions(utilisateurId, sidCourant) {
   return res.rowCount;
 }
 
+async function fermerToutesSessions(id) {
+  await pool.query('DELETE FROM sessions WHERE utilisateur_id = $1', [id]);
+}
+
 async function mettreAJourMotDePasseParReset(utilisateurId, nouveauMotDePasse) {
   if (!validerMotDePasse(nouveauMotDePasse)) {
     throw creerErreur(
@@ -170,4 +171,5 @@ module.exports = {
   changerMotDePasse,
   fermerAutresSessions,
   mettreAJourMotDePasseParReset,
+  fermerToutesSessions,
 };
